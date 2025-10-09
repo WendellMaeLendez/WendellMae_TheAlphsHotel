@@ -104,7 +104,7 @@ fun HotelCard(hotel: Hotel){
                         fontWeight = FontWeight.Bold
                     )
 //                    stars
-                    repeat(4) {
+                    repeat(hotel.hotel_rating.toInt()) {
                         Icon(
                             imageVector = Icons.Filled.Star,
                             contentDescription = "Star",
@@ -133,6 +133,7 @@ fun Homepage(modifier: Modifier = Modifier) {
     val filteredHotels = hotels.filter {
         it.hotel_name.contains(searchQuery, ignoreCase = true)
     }
+    val hotel_rating by remember { mutableStateOf(0.0) }
 
 //    load json data
     LaunchedEffect(Unit) {
