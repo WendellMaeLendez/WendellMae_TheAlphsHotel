@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">WendellMae_AlphsHotel</string>
+    <string name="title_activity_user">User</string>
+    <string name="title_activity_reviews_page">ReviewsPage</string>
 </resources>

@@ -1,11 +1,16 @@
 package ph.edu.comteq.wendellmae_alphshotel
 
+import android.R.attr.navigationIcon
+import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -21,6 +26,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
@@ -34,12 +40,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.modifier.modifierLocalOf
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -54,16 +59,71 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
+            val context = LocalContext.current
             WendellMae_AlphsHotelTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Homepage(
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                Scaffold(
+//                    Header
+                    modifier = Modifier.fillMaxSize(),
+                    topBar = {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(20.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            // Title and Logo
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    text = "The Alph's Hotel",
+                                    fontSize = 20.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    textAlign = TextAlign.Center,
+
+                                )
+                                Image(
+                                    painter = painterResource(id = R.drawable.france_national_flag),
+                                    contentDescription = "Logo",
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .padding(start = 8.dp)
+                                )
+                            }
+
+                            // Right side: User icon
+                            Icon(
+                                imageVector = Icons.Outlined.Person,
+                                contentDescription = "User",
+                                modifier = Modifier
+                                    .size(40.dp)
+                                    .clickable{
+                                        val intent = Intent(context, User::class.java)
+                                        startActivity(intent)
+                                    }
+                            )
+                        }
+                    }
+                ) { innerPadding ->
+                    // Main screen content
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(innerPadding),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Homepage()
+                    }
                 }
             }
+
+
         }
     }
 }
+
+
 @Composable
 fun HotelCard(hotel: Hotel){
     Card (
@@ -149,28 +209,6 @@ fun Homepage(modifier: Modifier = Modifier) {
     Column (
         modifier = modifier
     ){
-//        Header
-        Row (
-            modifier = modifier.fillMaxWidth().padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ){
-//            left side: title and logo
-            Text(
-                text = "The Alph's Hotel",
-            )
-            Image(
-                painter = painterResource(id = R.drawable.france_national_flag),
-                contentDescription = "Logo"
-            )
-//            Right side: user icon
-            Icon(
-                imageVector = Icons.Outlined.Person,
-                contentDescription = "User",
-                modifier = Modifier.width(40.dp)
-
-            )
-        }
 //        Search box
         OutlinedTextField(
             value = searchQuery,
@@ -186,12 +224,12 @@ fun Homepage(modifier: Modifier = Modifier) {
         ){
             items(filteredHotels) { hotel ->
                 HotelCard(hotel)
-//                Text(
-//                    text = hotel.hotel_name,
-//                    fontSize = 18.sp,
-//                    fontWeight = FontWeight.Bold,
-//                    modifier = Modifier.padding(16.dp)
-//                )
+                Text(
+                    text = hotel.hotel_name,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(16.dp)
+                )
             }
         }
     }
