@@ -1,3 +1,8 @@
 <resources>
     <string name="app_name">WendellMae_AlphsHotel</string>
+    <string name="title_activity_user">User</string>
+    <string name="title_activity_room_selection">RoomSelection</string>
+    <string name="title_activity_booking_confirm">BookingConfirm</string>
+    <string name="title_activity_my_bookings_screen">MyBookingsScreen</string>
+    <string name="title_activity_my_booking_screen">MyBookingScreen</string>
 </resources>

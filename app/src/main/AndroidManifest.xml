@@ -12,6 +12,31 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.WendellMae_AlphsHotel">
         <activity
+            android:name=".MyBookingScreen"
+            android:exported="false"
+            android:label="@string/title_activity_my_booking_screen"
+            android:theme="@style/Theme.WendellMae_AlphsHotel" />
+        <activity
+            android:name=".MyBookingsScreen"
+            android:exported="false"
+            android:label="@string/title_activity_my_bookings_screen"
+            android:theme="@style/Theme.WendellMae_AlphsHotel" />
+        <activity
+            android:name=".BookingConfirm"
+            android:exported="false"
+            android:label="@string/title_activity_booking_confirm"
+            android:theme="@style/Theme.WendellMae_AlphsHotel" />
+        <activity
+            android:name=".RoomSelection"
+            android:exported="false"
+            android:label="@string/title_activity_room_selection"
+            android:theme="@style/Theme.WendellMae_AlphsHotel" />
+        <activity
+            android:name=".User"
+            android:exported="false"
+            android:label="@string/title_activity_user"
+            android:theme="@style/Theme.WendellMae_AlphsHotel" />
+        <activity
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
